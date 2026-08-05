@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HACF Co.Ltd - Dịch Vụ Kế Toán & Tư Vấn Thuế Trọn Gói</title>
+<link href="https://fonts.googleapis.com/css?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+--primary: #0A192F;
+--secondary: #172A45;
+--accent: #D4AF37;
+--text-light: #F4F6F9;
+--text-dark: #333333;
+--bg-light: #F8F9FA;
+--bg-white: #FFFFFF;
+--transition: all 0.3s ease;
+/* Màu sắc mới sinh động cho 4 thẻ dịch vụ */
+--srv-1: linear-gradient(135deg, #FF6B6B, #FF8E53);
+--srv-2: linear-gradient(135deg, #4EA8DE, #5E60CE);
+--srv-3: linear-gradient(135deg, #43AA8B, #2575FC);
+--srv-4: linear-gradient(135deg, #F9C74F, #F8961E);
+}
+*{
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Montserrat', sans-serif;
+}
+body {
+background-color: var(--bg-light);
+color: var(--text-dark);
+line-height: 1.6;
+}
+/* Navigation */
+header {
+background-color: var(--primary);
+position: fixed;
+width: 100%;
+top: 0;
+left: 0;
+z-index: 1000;
+box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+.nav-container {
+max-width: 1200px;
+margin: 0 auto;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 15px 20px;
+}
+.logo {
+color: var(--text-light);
+font-weight: 700;
+font-size: 1.5rem;
+text-decoration: none;
+display: flex;
+flex-direction: column;
+}
+.logo span {
+font-size: 0.8rem;
+color: var(--accent);
+font-weight: 400;
+letter-spacing: 1px;
+margin-top: 2px;
+}
+.nav-menu {
+display: flex;
+align-items: center;
+list-style: none;
+}
+.nav-item a {
+color: var(--text-light);
+text-decoration: none;
+padding: 10px 15px;
+font-weight: 500;
+font-size: 0.95rem;
+transition: var(--transition);
+}
+.nav-item a:hover {
+color: var(--accent);
+}
+.lang-switcher {
+display: flex;
+align-items: center;
+background-color: var(--secondary);
+border: 1px solid var(--accent);
+padding: 5px 12px;
+border-radius: 20px;
+margin-left: 20px;
+}
+.lang-btn {
+background: none;
+border: none;
+color: #8892B0;
+font-weight: 600;
+font-size: 0.85rem;
+cursor: pointer;
+transition: var(--transition);
+padding: 2px 6px;
+}
+.lang-btn.active {
+color: var(--accent);
+}
+.lang-divider {
+color: #4A5568;
+margin: 0 4px;
+font-size: 0.85rem;
+}
+/* Hero Section */
+.hero {
+background: linear-gradient(135deg, rgba(10,25,47,0.95) 0%, rgba(23,42,69,0.9) 100%),
+url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1950&q=80');
+background-size: cover;
+background-position: center;
+min-height: 100vh;
+display: flex;
+align-items: center;
+padding: 120px 20px 80px 20px;
+color: var(--text-light);
+text-align: center;
+}
+.hero-content {
+max-width: 900px;
+margin: 0 auto;
+}
+.hero h1 {
+font-size: 3rem;
+font-weight: 700;
+margin-bottom: 20px;
+line-height: 1.3;
+}
+.hero p {
+font-size: 1.25rem;
+color: #8892B0;
+margin-bottom: 40px;
+font-weight: 400;
+}
+.cta-btn {
+display: inline-block;
+background-color: transparent;
+color: var(--accent);
+border: 2px solid var(--accent);
+padding: 15px 35px;
+font-size: 1rem;
+font-weight: 600;
+text-decoration: none;
+border-radius: 4px;
+transition: var(--transition);
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+.cta-btn:hover {
+background-color: rgba(212, 175, 55, 0.1);
+transform: translateY(-3px);
+}
+/* Section Global */
+section {
+padding: 100px 20px;
+}
+.section-title {
+text-align: center;
+font-size: 2.2rem;
+font-weight: 700;
+color: var(--primary);
+margin-bottom: 20px;
+position: relative;
+padding-bottom: 15px;
+}
+.section-title::after {
+content: "";
+position: absolute;
+bottom: 0;
+left: 50%;
+transform: translateX(-50%);
+width: 60px;
+height: 3px;
+background-color: var(--accent);
+}
+.section-subtitle {
+text-align: center;
+max-width: 700px;
+margin: 0 auto 60px auto;
+color: #666;
+font-size: 1.05rem;
+}
+/* About Section */
+.about {
+background-color: var(--bg-white);
+}
+.about-grid {
+max-width: 1200px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 50px;
+align-items: center;
+}
+.about-text p{
+margin-bottom: 20px;
+color: #555;
+font-size: 1.05rem;
+text-align: justify;
+}
+.leadership-card {
+background-color: var(--bg-light);
+border-left: 4px solid var(--accent);
+padding: 20px;
+margin-top: 25px;
+border-radius: 0 8px 8px 0;
+}
+.leadership-card h4 {
+color: var(--primary);
+font-size: 1.1rem;
+margin-bottom: 15px;
+font-weight: 600;
+}
+.leadership-member {
+margin-bottom: 15px;
+padding-bottom: 15px;
+border-bottom: 1px dashed rgba(0,0,0,0.1);
+}
+.leadership-member:last-child {
+margin-bottom: 0;
+padding-bottom: 0;
+border-bottom: none;
+}
+.leadership-member h5 {
+color: var(--primary);
+font-size: 1rem;
+font-weight: 600;
+margin-bottom: 5px;
+}
+.leadership-member p {
+font-size: 0.9rem;
+color: #555;
+margin-bottom: 3px;
+}
+.about-img img {
+width: 100%;
+border-radius: 8px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+/* Giao diện mới sinh động cho mục Services */
+.services {
+background-color: var(--bg-light);
+}
+.services-grid {
+max-width: 1200px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 25px;
+}
+.service-card {
+background-color: var(--bg-white);
+padding: 40px 25px;
+border-radius: 16px;
+box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+transition: var(--transition);
+text-align: center;
+position: relative;
+overflow: hidden;
+border: 1px solid rgba(0, 0, 0, 0.03);
+}
+.service-card::before {
+content: "";
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 5px;
+transition: var(--transition);
+}
+.service-card.sc-1::before { background: var(--srv-1); }
+.service-card.sc-2::before { background: var(--srv-2); }
+.service-card.sc-3::before { background: var(--srv-3); }
+.service-card.sc-4::before { background: var(--srv-4); }
+
+.service-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 16px 36px rgba(0,0,0,0.12);
+}
+.service-card:hover::before {
+height: 8px;
+}
+.service-icon {
+font-size: 2.2rem;
+margin-bottom: 22px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 70px;
+height: 70px;
+border-radius: 50%;
+transition: var(--transition);
+background: #fdfdfd;
+box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.sc-1 .service-icon { color: #FF6B6B; background: rgba(255, 107, 107, 0.1); }
+.sc-2 .service-icon { color: #5E60CE; background: rgba(94, 96, 206, 0.1); }
+.sc-3 .service-icon { color: #2575FC; background: rgba(37, 117, 252, 0.1); }
+.sc-4 .service-icon { color: #F8961E; background: rgba(248, 150, 30, 0.1); }
+
+.service-card:hover .service-icon {
+transform: scale(1.1) rotate(5deg);
+color: #fff;
+}
+.sc-1:hover .service-icon { background: var(--srv-1); }
+.sc-2:hover .service-icon { background: var(--srv-2); }
+.sc-3:hover .service-icon { background: var(--srv-3); }
+.sc-4:hover .service-icon { background: var(--srv-4); }
+
+.service-card h3 {
+font-size: 1.15rem;
+color: var(--primary);
+margin-bottom: 15px;
+font-weight: 700;
+line-height: 1.4;
+}
+.service-card p {
+color: #666;
+font-size: 0.9rem;
+line-height: 1.5;
+}
+/* Why Choose Us Section */
+.why-us {
+background-color: var(--bg-white);
+}
+.features-grid {
+max-width: 1200px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 30px;
+}
+.feature-item {
+padding: 30px;
+background-color: var(--bg-light);
+border-radius: 8px;
+position: relative;
+}
+.feature-item h3 {
+color: var(--primary);
+font-size: 1.2rem;
+margin-bottom: 15px;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.feature-item h3::before {
+content: '✓';
+color: var(--accent);
+font-weight: 700;
+font-size: 1.3rem;
+}
+.feature-item p {
+color: #555;
+font-size: 0.95rem;
+}
+/* Contact Section & Form Styling */
+.contact {
+background-color: var(--primary);
+color: var(--text-light);
+}
+.contact .section-title {
+color: var(--text-light);
+}
+.contact-grid {
+max-width: 1200px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 50px;
+}
+.contact-info h3 {
+font-size: 1.5rem;
+color: var(--accent);
+margin-bottom: 25px;
+}
+.info-link {
+display: block;
+color: #8892B0;
+text-decoration: none;
+margin-bottom: 15px;
+font-size: 1rem;
+transition: var(--transition);
+}
+.info-link:hover {
+color: var(--accent);
+}
+.info-link strong {
+color: var(--text-light);
+}
+.contact-form {
+background-color: var(--secondary);
+padding: 40px;
+border-radius: 8px;
+border: 1px solid rgba(214, 175, 55, 0.1);
+}
+.form-group {
+margin-bottom: 20px;
+position: relative;
+}
+.form-group label {
+display: block;
+margin-bottom: 8px;
+font-size: 0.9rem;
+color: #8892B0;
+}
+.form-control {
+width: 100%;
+padding: 12px;
+background-color: var(--primary);
+border: 1px solid #233554;
+border-radius: 4px;
+color: var(--text-light);
+font-size: 0.95rem;
+transition: var(--transition);
+}
+.form-control:focus {
+outline: none;
+border-color: var(--accent);
+}
+.form-control.error {
+border-color: #e63946 !important;
+}
+.error-msg {
+color: #e63946;
+font-size: 0.78rem;
+margin-top: 5px;
+display: none;
+}
+.submit-btn {
+width: 100%;
+background-color: var(--accent);
+color: var(--primary);
+border: none;
+padding: 14px;
+font-size: 1rem;
+font-weight: 600;
+border-radius: 4px;
+cursor: pointer;
+transition: var(--transition);
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+.submit-btn:hover {
+background-color: #f1c40f;
+transform: translateY(-2px);
+}
+.submit-btn:disabled {
+background-color: #555;
+color: #8892B0;
+cursor: not-allowed;
+transform: none;
+}
+
+/* Custom Modal Pop-up Giao diện đẹp mắt */
+.modal-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(10, 25, 47, 0.6);
+backdrop-filter: blur(5px);
+z-index: 10000;
+display: flex;
+align-items: center;
+justify-content: center;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.3s ease;
+}
+.modal-overlay.active {
+opacity: 1;
+pointer-events: auto;
+}
+.modal-box {
+background: var(--bg-white);
+padding: 40px 30px;
+border-radius: 16px;
+max-width: 450px;
+width: 90%;
+text-align: center;
+box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+transform: scale(0.8);
+transition: transform 0.3s ease;
+color: var(--text-dark);
+}
+.modal-overlay.active .modal-box {
+transform: scale(1);
+}
+.modal-icon {
+font-size: 3.5rem;
+color: #2a9d8f;
+margin-bottom: 20px;
+}
+.modal-box h3 {
+font-size: 1.5rem;
+color: var(--primary);
+margin-bottom: 12px;
+font-weight: 700;
+}
+.modal-box p {
+font-size: 0.95rem;
+color: #555;
+margin-bottom: 25px;
+line-height: 1.5;
+}
+.modal-close-btn {
+background: var(--primary);
+color: var(--text-light);
+border: none;
+padding: 12px 30px;
+font-size: 0.95rem;
+font-weight: 600;
+border-radius: 6px;
+cursor: pointer;
+transition: var(--transition);
+width: 100%;
+}
+.modal-close-btn:hover {
+background: var(--secondary);
+transform: translateY(-2px);
+}
+
+/* Zalo Chat Widgets */
+.zalo-chat-widgets {
+position: fixed;
+bottom: 20px;
+right: 20px;
+z-index: 9999;
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+.zalo-bubble {
+display: flex;
+align-items: center;
+background: #ffffff;
+border-radius: 30px;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+padding: 6px 16px 6px 6px;
+text-decoration: none;
+color: #333333;
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+border: 1px solid #e1e4e8;
+cursor: pointer;
+}
+.zalo-bubble:hover {
+transform: translateY(-3px);
+box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+.zalo-icon-wrapper {
+width: 44px;
+height: 44px;
+background: #0068ff;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #fff;
+font-size: 1.2rem;
+font-weight: bold;
+margin-right: 10px;
+flex-shrink: 0;
+box-shadow: 0 2px 8px rgba(0, 104, 255, 0.3);
+}
+.zalo-info {
+display: flex;
+flex-direction: column;
+}
+.zalo-name {
+font-size: 0.85rem;
+font-weight: 700;
+color: #111;
+margin-bottom: 1px;
+}
+.zalo-dept {
+font-size: 0.75rem;
+color: #666;
+}
+/* Footer */
+footer {
+background-color: #060E1A;
+color: #647196;
+padding: 30px 20px;
+text-align: center;
+font-size: 0.9rem;
+border-top: 1px solid #172A45;
+}
+/* Responsive */
+@media (max-width: 992px) {
+.about-grid, .contact-grid {
+grid-template-columns: 1fr;
+gap: 40px;
+}
+.services-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+.features-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+.hero h1 {
+font-size: 2.3rem;
+}
+}
+@media (max-width: 768px) {
+.services-grid, .features-grid {
+grid-template-columns: 1fr;
+}
+.nav-menu {
+display: none;
+}
+.lang-switcher {
+margin-left: auto;
+}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="nav-container">
+<a href="#" class="logo">
+HACF Co. Ltd
+<span data-vi="MINH BẠCH TÀI CHÍNH" data-en="FINANCIAL TRANSPARENCY">MINH BẠCH TÀI CHÍNH</span>
+</a>
+<ul class="nav-menu">
+<li class="nav-item"><a href="#about" data-vi="Giới Thiệu" data-en="About Us">Giới Thiệu</a></li>
+<li class="nav-item"><a href="#services" data-vi="Dịch Vụ" data-en="Services">Dịch Vụ</a></li>
+<li class="nav-item"><a href="#why-us" data-vi="Tại Sao Chọn HACF" data-en="Why Choose Us">Tại Sao Chọn HACF</a></li>
+<li class="nav-item"><a href="#contact" data-vi="Liên Hệ" data-en="Contact">Liên Hệ</a></li>
+</ul>
+<div class="lang-switcher">
+<button class="lang-btn active" onclick="switchLanguage('vi')">VI</button>
+<span class="lang-divider">|</span>
+<button class="lang-btn" onclick="switchLanguage('en')">EN</button>
+</div>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<h1 data-vi="Dịch Vụ Kế Toán & Tư Vấn Thuế Trọn Gói Cho Doanh Nghiệp" data-en="Comprehensive Accounting & Tax Advisory Services for Businesses">Dịch Vụ Kế Toán & Tư Vấn Thuế Trọn Gói Cho Doanh Nghiệp</h1>
+<p data-vi="Minh bạch tài chính – An tâm vững bước" data-en="Financial Transparency - Steady Progress">Minh bạch tài chính – An tâm vững bước</p>
+<a href="#contact" class="cta-btn" data-vi="Nhận tư vấn miễn phí" data-en="Get Free Consultation">Nhận tư vấn miễn phí</a>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="about-grid">
+<div class="about-text">
+<h2 class="section-title" style="text-align: left; padding-bottom: 10px; margin-bottom: 25px;" data-vi="Về Chúng Tôi" data-en="About Us">Về Chúng Tôi</h2>
+<p data-vi="Được thành lập trên nền tảng pháp lý vững chắc, tuân thủ nghiêm ngặt Luật Doanh nghiệp và Luật Kế toán. Điều hành bởi các chuyên gia tài chính hàng đầu, cam kết minh bạch tuyệt đối." data-en="Founded on a solid legal foundation, strictly complying with the Corporate and Accounting Laws. Managed by leading financial experts with a commitment to absolute transparency.">Được thành lập trên nền tảng pháp lý vững chắc, tuân thủ nghiêm ngặt Luật Doanh nghiệp và Luật Kế toán. Điều hành bởi các chuyên gia tài chính hàng đầu, cam kết minh bạch tuyệt đối.</p>
+<div class="leadership-card">
+<h4 data-vi="Ban Điều Hành Chiến Lược" data-en="Strategic Leadership">Ban Điều Hành Chiến Lược</h4>
+<div class="leadership-member">
+<h5>Mr. Hiệp</h5>
+<p><strong data-vi="Chức vụ:" data-en="Position:">Chức vụ:</strong> <span data-vi="Giám đốc điều hành" data-en="CEO/ Managing Director">Giám đốc điều hành</span></p>
+<p><strong data-vi="Phụ trách bộ phận:" data-en="In charge of:">Phụ trách bộ phận:</strong> <span data-vi="Xây dựng - Thương mại" data-en="Construction - Commerce Department">Xây dựng - Thương mại</span></p>
+<p><strong>Phone:</strong> 0938.256.994</p>
+</div>
+<div class="leadership-member">
+<h5>Ms. Thư</h5>
+<p><strong data-vi="Chức vụ:" data-en="Position:">Chức vụ:</strong> <span data-vi="Phụ trách Kế toán" data-en="Chief Accountant">Phụ trách Kế toán</span></p>
+<p><strong data-vi="Phụ trách bộ phận:" data-en="In charge of:">Phụ trách bộ phận:</strong> <span data-vi="Tư vấn - Dịch vụ Kế toán/Thuế" data-en="Consulting - Accounting/Tax Services Department">Tư vấn - Dịch vụ Kế toán/Thuế</span></p>
+<p><strong>Phone:</strong> 0909.377.079</p>
+</div>
+</div>
+</div>
+<div class="about-img">
+<img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80" alt="HACF Office Building">
+</div>
+</div>
+</section>
+
+<section class="services" id="services">
+<h2 class="section-title" data-vi="Dịch Vụ Trọng Tâm" data-en="Core Services">Dịch Vụ Trọng Tâm</h2>
+<p class="section-subtitle" data-vi="Giải pháp tài chính và thương mại kinh doanh chuyên sâu giúp doanh nghiệp tối ưu chi phí và kiểm soát rủi ro." data-en="Synchronized financial and business trading solutions helping businesses optimize costs and mitigate risks.">Giải pháp tài chính và thương mại kinh doanh chuyên sâu giúp doanh nghiệp tối ưu chi phí và kiểm soát rủi ro.</p>
+<div class="services-grid">
+<div class="service-card sc-1">
+<div class="service-icon"><i class="fa-solid fa-chart-pie"></i></div>
+<h3 data-vi="Kế toán & Đại lý thuế trọn gói" data-en="Full-service Accounting & Tax Agency">Kế toán & Đại lý thuế trọn gói</h3>
+<p data-vi="Hạch toán độc lập, hoàn thuế, xử lý phương pháp khấu trừ thuế GTGT chuyên nghiệp." data-en="Independent accounting, tax refunds, and professional VAT deduction methods management.">Hạch toán độc lập, hoàn thuế, xử lý phương pháp khấu trừ thuế GTGT chuyên nghiệp.</p>
+</div>
+<div class="service-card sc-2">
+<div class="service-icon"><i class="fa-solid fa-receipt"></i></div>
+<h3 data-vi="Báo cáo tài chính & Quyết toán thuế" data-en="Financial Reporting & Tax Finalization">Báo cáo tài chính & Quyết toán thuế</h3>
+<p data-vi="Lập báo cáo trung thực theo chuẩn mực kế toán Việt Nam, tối ưu hóa nghĩa vụ thuế." data-en="Compiling honest reports based on Vietnamese Accounting Standards, optimizing tax liabilities.">Lập báo cáo trung thực theo chuẩn mực kế toán Việt Nam, tối ưu hóa nghĩa vụ thuế.</p>
+</div>
+<div class="service-card sc-3">
+<div class="service-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+<h3 data-vi="Xây dựng & Tư vấn Xây dựng" data-en="Construction & Construction Consulting">Xây dựng & Tư vấn Xây dựng</h3>
+<p data-vi="Tư vấn giải pháp kỹ thuật, quản lý dự án công trình xây dựng và giám sát quy trình thi công toàn diện." data-en="Providing engineering solutions, construction project management, and comprehensive execution monitoring.">Tư vấn giải pháp kỹ thuật, quản lý dự án công trình xây dựng và giám sát quy trình thi công toàn diện.</p>
+</div>
+<div class="service-card sc-4">
+<div class="service-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+<h3 data-vi="Thương mại & Bán buôn tổng hợp" data-en="Commerce & General Wholesale">Thương mại & Bán buôn tổng hợp</h3>
+<p data-vi="Kết nối chuỗi cung ứng, phân phối và bán buôn đa dạng các loại ngành hàng thương mại tổng hợp." data-en="Connecting supply chains, distributing and wholesaling diverse categories of general commercial commodities.">Kết nối chuỗi cung ứng, phân phối và bán buôn đa dạng các loại ngành hàng thương mại tổng hợp.</p>
+</div>
+</div>
+</section>
+
+<section class="why-us" id="why-us">
+<h2 class="section-title" data-vi="Tại Sao Chọn Chúng Tôi" data-en="Why Choose Us">Tại Sao Chọn Chúng Tôi</h2>
+<p class="section-subtitle" data-vi="Sự khác biệt làm nên uy tín và thương hiệu bền vững của HACF Co.Ltd." data-en="The unique differences that define the enduring prestige and brand of HACF Co.Ltd.">Sự khác biệt làm nên uy tín và thương hiệu bền vững của HACF Co.Ltd.</p>
+<div class="features-grid">
+<div class="feature-item">
+<h3 data-vi="100% Bảo Mật Thông Tin" data-en="100% Confidentiality">100% Bảo Mật Thông Tin</h3>
+<p data-vi="An toàn dữ liệu tuyệt đối là tôn chỉ hoạt động tối cao của đội ngũ HACF." data-en="Absolute data safety is the supreme operational philosophy of the HACF team.">An toàn dữ liệu tuyệt đối là tôn chỉ hoạt động tối cao của đội ngũ HACF.</p>
+</div>
+<div class="feature-item">
+<h3 data-vi="Hạn Chế Rủi Ro Pháp Lý" data-en="Legal Risk Mitigation">Hạn Chế Rủi Ro Pháp Lý</h3>
+<p data-vi="Cập nhật liên tục các thông tư điều luật bổ sung mới nhất, bảo vệ doanh nghiệp vững vàng." data-en="Constantly updating the newest circulars and amendments to safeguard your business.">Cập nhật liên tục các thông tư điều luật bổ sung mới nhất, bảo vệ doanh nghiệp vững vàng.</p>
+</div>
+<div class="feature-item">
+<h3 data-vi="Báo Cáo Trung Thực" data-en="Honest Financial Records">Báo Cáo Trung Thực</h3>
+<p data-vi="Số liệu minh bạch, chuẩn xác, phản ánh đúng thực trạng tài chính vận hành doanh nghiệp." data-en="Transparent, accurate numbers that properly reflect the actual financial status of the business.">Số liệu minh bạch, chuẩn xác, phản ánh đúng thực trạng tài chính vận hành doanh nghiệp.</p>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="contact-grid">
+<div class="contact-info">
+<h2 class="section-title" style="text-align: left; padding-bottom: 10px; margin-bottom: 25px;" data-vi="Kết Nối Với Chúng Tôi" data-en="Connect With Us">Kết Nối Với Chúng Tôi</h2>
+<h3 data-vi="CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ HACF" data-en="HACF COMPANY LIMITED">CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ HACF</h3>
+<a href="https://maps.google.com/?q=1693/1/35A+Nguyễn+Duy+Trinh,+Phường+Long+Phước,+Thành+phố+Hồ+Chí+Minh,+Việt+Nam" target="_blank" class="info-link">
+<strong data-vi="Địa chỉ:" data-en="Address:">Địa chỉ:</strong> 1693/1/35A Nguyễn Duy Trinh, Phường Long Phước, Thành phố Hồ Chí Minh, Việt Nam.
+</a>
+<div class="info-link" style="color: #8892B0; margin-bottom: 15px;">
+<strong data-vi="Thời gian làm việc:" data-en="Working Hours:">Thời gian làm việc:</strong> <span data-vi="Thứ 2 - Thứ 7, 8:00-17:00" data-en="Monday - Saturday, 8:00 - 17:00">Thứ 2 - Thứ 7, 8:00 - 17:00</span>
+</div>
+<div class="info-link" style="color: #8892B0; margin-bottom: 15px;">
+<strong data-vi="Hotline kinh doanh (Mr. Hiệp):" data-en="Business Hotline (Mr. Hiep): ">Hotline kinh doanh (Mr. Hiệp):</strong> <a href="tel:0938256994" style="color: var(--accent); text-decoration: none;">0938.256.994</a>
+</div>
+<div class="info-link" style="color: #8892B0; margin-bottom: 15px;">
+<strong data-vi="Hotline tài chính (Ms. Thư):" data-en="Financial Hotline (Ms. Thu):">Hotline tài chính (Ms. Thư):</strong> <a href="tel:0909377079" style="color: var(--accent); text-decoration: none;">0909.377.079</a>
+</div>
+<a href="mailto:HACF.VIETNAM@gmail.com" class="info-link">
+<strong data-vi="Email:" data-en="Email:">Email:</strong> HACF.VIETNAM@gmail.com
+</a>
+</div>
+<div class="contact-form">
+<form id="hacfContactForm" novalidate>
+<div class="form-group">
+<label for="name" data-vi="Họ và Tên" data-en="Full Name">Họ và Tên</label>
+<input type="text" id="name" class="form-control" required>
+<div class="error-msg" id="nameError"></div>
+</div>
+<div class="form-group">
+<label for="company" data-vi="Tên Doanh Nghiệp (Nếu có)" data-en="Company Name (Optional)">Tên Doanh Nghiệp (Nếu có)</label>
+<input type="text" id="company" class="form-control">
+</div>
+<div class="form-group">
+<label for="taxcode" data-vi="Mã Số Thuế (Nếu có)" data-en="Tax Code (Optional)">Mã Số Thuế (Nếu có)</label>
+<input type="text" id="taxcode" class="form-control">
+<div class="error-msg" id="taxError"></div>
+</div>
+<div class="form-group">
+<label for="email" data-vi="Địa chỉ Email" data-en="Email Address">Địa chỉ Email</label>
+<input type="email" id="email" class="form-control" required>
+<div class="error-msg" id="emailError"></div>
+</div>
+<div class="form-group">
+<label for="phone" data-vi="Số Điện Thoại" data-en="Phone Number">Số Điện Thoại</label>
+<input type="tel" id="phone" class="form-control" required>
+<div class="error-msg" id="phoneError"></div>
+</div>
+<div class="form-group">
+<label for="service" data-vi="Dịch Vụ Cần Tư Vấn" data-en="Requested Service">Dịch Vụ Cần Tư Vấn</label>
+<select id="service" class="form-control">
+<option data-vi="Kế toán & Đại lý thuế trọn gói" data-en="Full-service Accounting & Tax Agency">Kế toán & Đại lý thuế trọn gói</option>
+<option data-vi="Báo cáo tài chính & Quyết toán thuế" data-en="Financial Reporting & Tax Finalization">Báo cáo tài chính & Quyết toán thuế</option>
+<option data-vi="Xây dựng & Tư vấn Xây dựng" data-en="Construction & Construction Consulting">Xây dựng & Tư vấn Xây dựng</option>
+<option data-vi="Thương mại & Bán buôn tổng hợp" data-en="Commerce & General Wholesale">Thương mại & Bán buôn tổng hợp</option>
+</select>
+</div>
+<button type="submit" class="submit-btn" id="submitBtn" data-vi="Gửi Yêu Cầu" data-en="Submit Request">Gửi Yêu Cầu</button>
+</form>
+</div>
+</div>
+</section>
+
+<div class="modal-overlay" id="successModal">
+<div class="modal-box">
+<div class="modal-icon" id="modalIcon"><i class="fa-solid fa-circle-check"></i></div>
+<h3 id="modalTitle"></h3>
+<p id="modalBody"></p>
+<button class="modal-close-btn" id="modalCloseBtn"></button>
+</div>
+</div>
+
+<div class="zalo-chat-widgets">
+<a href="https://zalo.me/0938256994" target="_blank" class="zalo-bubble" title="Chat Zalo với Mr. Hiệp">
+<div class="zalo-icon-wrapper">Zalo</div>
+<div class="zalo-info">
+<span class="zalo-name">Mr. Hiệp</span>
+<span class="zalo-dept" data-vi="Phụ trách Xây dựng - Thương mại" data-en="In charge of Construction - Commerce">Phụ trách Xây dựng - Thương mại</span>
+</div>
+</a>
+<a href="https://zalo.me/0909377079" target="_blank" class="zalo-bubble" title="Chat Zalo với Ms. Thư">
+<div class="zalo-icon-wrapper">Zalo</div>
+<div class="zalo-info">
+<span class="zalo-name">Ms. Thư</span>
+<span class="zalo-dept" data-vi="Phụ trách Kế toán - Thuế" data-en="In charge of Accounting - Tax">Phụ trách Kế toán - Thuế</span>
+</div>
+</a>
+</div>
+
+<footer>
+<p>&copy; 2026 HACF Co.Ltd. All Rights Reserved. Designed by AI Web Expert.</p>
+</footer>
+
+<script>
+let currentLang = 'vi';
+
+// DÁN ĐƯỜNG DẪN URL WEB APP GOOGLE APPS SCRIPT CỦA BẠN VÀO GIỮA HAI DẤU NHÁY ĐƠN DƯỚI ĐÂY
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzcvR9ADxiAFCLiMP2A7FQNMCN-a8BzK9gIOJUE4ZepP5_XVU2KqG-AW8vfBtvS6BUc/exec';
+
+function switchLanguage(lang) {
+currentLang = lang;
+const buttons = document.querySelectorAll('.lang-btn');
+buttons.forEach(btn => btn.classList.remove('active'));
+if(lang==='vi'){
+buttons[0].classList.add('active');
+} else {
+buttons[1].classList.add('active');
+}
+const elements = document.querySelectorAll('[data-vi]');
+elements.forEach(el => {
+if (lang==='vi') {
+el.textContent = el.getAttribute('data-vi');
+} else {
+el.textContent = el.getAttribute('data-en');
+}
+});
+const options = document.querySelectorAll('option[data-vi]');
+options.forEach(opt => {
+if (lang==='vi') {
+opt.textContent = opt.getAttribute('data-vi');
+} else {
+opt.textContent = opt.getAttribute('data-en');
+}
+});
+const zaloDepts = document.querySelectorAll('.zalo-dept[data-vi]');
+zaloDepts.forEach(dept => {
+if (lang === 'vi') {
+dept.textContent = dept.getAttribute('data-vi');
+} else {
+dept.textContent = dept.getAttribute('data-en');
+}
+});
+
+const companyInput = document.getElementById('company');
+const taxInput = document.getElementById('taxcode');
+if(lang === 'vi') {
+companyInput.placeholder = "Nhập tên công ty hoặc doanh nghiệp của bạn";
+taxInput.placeholder = "Nhập từ 10 đến 13 chữ số (nếu có)";
+} else {
+companyInput.placeholder = "Enter your business or company name";
+taxInput.placeholder = "Enter 10 to 13 digits (optional)";
+}
+}
+
+switchLanguage('vi');
+
+const form = document.getElementById('hacfContactForm');
+const submitBtn = document.getElementById('submitBtn');
+const modal = document.getElementById('successModal');
+const modalIcon = document.getElementById('modalIcon');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+form.addEventListener('submit', function(event) {
+event.preventDefault();
+
+let isValid = true;
+const name = document.getElementById('name');
+const company = document.getElementById('company');
+const taxcode = document.getElementById('taxcode');
+const email = document.getElementById('email');
+const phone = document.getElementById('phone');
+const service = document.getElementById('service');
+
+document.querySelectorAll('.form-control').forEach(el => el.classList.remove('error'));
+document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+
+if(!name.value.trim()) {
+isValid = false;
+name.classList.add('error');
+const errEl = document.getElementById('nameError');
+errEl.textContent = currentLang === 'vi' ? "Vui lòng nhập họ và tên của bạn." : "Please enter your full name.";
+errEl.style.display = 'block';
+}
+
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+if(!emailRegex.test(email.value.trim())) {
+isValid = false;
+email.classList.add('error');
+const errEl = document.getElementById('emailError');
+errEl.textContent = currentLang === 'vi' ? "Địa chỉ email không hợp lệ (Ví dụ: abc@gmail.com)." : "Invalid email address format.";
+errEl.style.display = 'block';
+}
+
+const phoneRegex = /^0[0-9]{9}$/;
+if(!phoneRegex.test(phone.value.trim())) {
+isValid = false;
+phone.classList.add('error');
+const errEl = document.getElementById('phoneError');
+errEl.textContent = currentLang === 'vi' ? "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0." : "Phone number must be exactly 10 digits and start with 0.";
+errEl.style.display = 'block';
+}
+
+if(taxcode.value.trim().length > 0) {
+const taxRegex = /^[0-9]{10,13}$/;
+if(!taxRegex.test(taxcode.value.trim())) {
+isValid = false;
+taxcode.classList.add('error');
+const errEl = document.getElementById('taxError');
+errEl.textContent = currentLang === 'vi' ? "Mã số thuế không đúng định dạng (phải từ 10 đến 13 chữ số)." : "Tax code must be between 10 and 13 digits.";
+errEl.style.display = 'block';
+}
+}
+
+if(isValid) {
+// Đổi trạng thái nút bấm hiển thị tiến trình đang gửi dữ liệu
+submitBtn.disabled = true;
+const originalBtnText = submitBtn.textContent;
+submitBtn.textContent = currentLang === 'vi' ? "ĐANG XỬ LÝ..." : "PROCESSING...";
+
+// Đóng gói thông tin để chuẩn bị đẩy sang Google API
+const formData = new URLSearchParams();
+formData.append('name', name.value.trim());
+formData.append('company', company.value.trim());
+formData.append('taxcode', taxcode.value.trim());
+formData.append('email', email.value.trim());
+formData.append('phone', phone.value.trim());
+formData.append('service', service.value);
+
+// Thực hiện lệnh đẩy dữ liệu chạy ngầm không tải lại trang sang Google Apps Script
+fetch(GOOGLE_SCRIPT_URL, {
+method: 'POST',
+body: formData,
+headers: {
+'Content-Type': 'application/x-www-form-urlencoded'
+}
+})
+.then(response => response.json())
+.then(data => {
+submitBtn.disabled = false;
+submitBtn.textContent = originalBtnText;
+
+if(data.result === 'success') {
+// Thiết lập nội dung Pop-up Thành Công gửi Mail & Sheet dữ liệu
+modalIcon.innerHTML = '<i class="fa-solid fa-circle-check" style="color: #2a9d8f;"></i>';
+if(currentLang === 'vi') {
+modalTitle.textContent = "Gửi Yêu Cầu Thành Công!";
+modalBody.innerHTML = `Cảm ơn <strong>${name.value.trim()}</strong> đã liên hệ với HACF!<br><br>Yêu cầu tư vấn của bạn đã được gửi trực tiếp đến Email công ty.<br><br>Chúng tôi sẽ liên hệ lại với bạn trong thời gian sớm nhất.`;
+modalCloseBtn.textContent = "Đóng thông báo";
+} else {
+modalTitle.textContent = "Submission Successful!";
+modalBody.innerHTML = `Thank you, <strong>${name.value.trim()}</strong>, for contacting HACF!<br><br>Your advisory request has been sent directly to our company email.<br><br>We will respond as soon as possible.`;
+modalCloseBtn.textContent = "Close window";
+}
+form.reset(); // Làm sạch form
+} else {
+// Trường hợp Script trả về lỗi xử lý dữ liệu bên trong
+throw new Error(data.error || 'Unknown error');
+}
+modal.classList.add('active');
+})
+.catch(error => {
+// Trường hợp mất kết nối hoặc URL bị dán sai định dạng
+submitBtn.disabled = false;
+submitBtn.textContent = originalBtnText;
+
+modalIcon.innerHTML = '<i class="fa-solid fa-circle-xmark" style="color: #e63946;"></i>';
+if(currentLang === 'vi') {
+modalTitle.textContent = "Gửi Thất Bại!";
+modalBody.innerHTML = `Đã xảy ra sự cố trong quá trình kết nối với hệ thống dữ liệu.<br><br>Vui lòng kiểm tra lại URL cấu hình Apps Script hoặc liên hệ trực tiếp hotline để được hỗ trợ tức thì.`;
+modalCloseBtn.textContent = "Thử lại sau";
+} else {
+modalTitle.textContent = "Submission Failed!";
+modalBody.innerHTML = `An error occurred while transmitting data to the server.<br><br>Please check your Apps Script configuration URL or call our hotline for direct assistance.`;
+modalCloseBtn.textContent = "Close";
+}
+modal.classList.add('active');
+console.error('Error:', error);
+});
+}
+});
+
+modalCloseBtn.addEventListener('click', () => modal.classList.remove('active'));
+modal.addEventListener('click', (e) => {
+if(e.target === modal) modal.classList.remove('active');
+});
+</script>
+</body>
+</html>
